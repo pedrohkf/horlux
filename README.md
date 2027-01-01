@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versão-0.1.18-b65cf0?style=flat-square&labelColor=16171a" alt="Versão 0.1.18">
+  <img src="docs/imagens/logo.png" alt="Logo do Horlux: uma foca branca sobre fundo azul-petróleo" width="112">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/versão-0.1.19-b65cf0?style=flat-square&labelColor=16171a" alt="Versão 0.1.19">
   <img src="https://img.shields.io/badge/Tauri-2-12b5d6?style=flat-square&labelColor=16171a" alt="Tauri 2">
   <img src="https://img.shields.io/badge/Rust-2021-ff6a5c?style=flat-square&labelColor=16171a" alt="Rust 2021">
   <img src="https://img.shields.io/badge/React-19-4aa3f0?style=flat-square&labelColor=16171a" alt="React 19">

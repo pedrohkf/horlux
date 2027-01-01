@@ -14,7 +14,7 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use tokio::sync::Mutex;
 
-const CLIENT_ID: &str = "Ov23liiDmp73ZrEyShGM";
+const CLIENT_ID: &str = "Ov23liRxg4Ls6u9Xi1IE";
 const SCOPES: &str = "repo read:org";
 const KEYRING_SERVICE: &str = "horlux";
 const KEYRING_ACCOUNT: &str = "github-token";

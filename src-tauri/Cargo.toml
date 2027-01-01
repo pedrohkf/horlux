@@ -1,0 +1,61 @@
+[package]
+name = "horlux"
+version = "0.1.18"
+description = "Um time de agentes de IA no seu computador, com um cérebro que não esquece"
+authors = ["Pedro Henrique (pedrohkf)"]
+license = "AGPL-3.0-only"
+repository = "https://github.com/pedrohkf/horlux"
+edition = "2021"
+
+[lib]
+name = "horlux_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+# `float_roundtrip`: número lido de volta idêntico, para os PCs não divergirem.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+# Hash dos arquivos enviados para a nuvem (ver `src/nuvem.rs`).
+sha2 = "0.10"
+tokio = { version = "1", features = ["time", "sync", "macros", "process", "io-util", "net"] }
+thiserror = "2"
+getrandom = "0.3"
+base64 = "0.22"
+
+# Banco do cérebro de contexto (docs/cerebro). `bundled` embute o SQLite já
+# com FTS5, então não depende da versão instalada no sistema.
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Guarda o token do GitHub no chaveiro nativo do SO (Keychain/Credential
+# Manager/Secret Service), equivalente ao safeStorage do Electron. Cai para
+# um arquivo com permissão 0600 quando não há chaveiro disponível (comum em
+# Linux headless) — mesma estratégia de fallback do app original.
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+
+directories = "5"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+# Menos dados de depuração no build de desenvolvimento, para o `target` não
+# crescer tanto. Erros no nosso código ainda mostram arquivo e linha.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
